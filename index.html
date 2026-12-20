@@ -121,7 +121,7 @@ start.onclick=()=>{
 start.remove();
 const screen=document.createElement('div');
 screen.style='position:fixed;inset:0;background:#000;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#00ff66;font-family:monospace;text-align:center;padding:20px';
-screen.innerHTML='<h1 style="font-size:clamp(28px,8vw,55px);text-shadow:0 0 20px #00ff66">YOU HAVE BEEN HACKED!</h1><p style="font-size:18px">SYSTEM OVERRIDE COMPLETE</p><p id="countdown">ACCESS TERMINATED</p>';
+screen.innerHTML='<h1 style="font-size:clamp(28px,8vw,55px);text-shadow:0 0 20px #00ff66">YOU HAVE BEEN <span style="color:#ff0033;text-shadow:0 0 20px #ff0033">HACKED!</span>YOU HAVE BEEN <span style="color:#ff0033;text-shadow:0 0 20px #ff0033">HACKED!</span>y</h1><p style="font-size:18px">SYSTEM OVERRIDE COMPLETE</p><p id="countdown">ACCESS TERMINATED</p>';
 document.body.appendChild(screen);
 };
 </script>
