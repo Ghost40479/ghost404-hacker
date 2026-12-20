@@ -1,78 +1,115 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ghost404 Hacker</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GHOST404 CYBER LAB</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #020604;
-  color: #00ff66;
-  font-family: monospace;
-  min-height: 100vh;
-  padding: 25px;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#020604;color:#00ff66;
+ font-family:monospace;padding:20px;
 }
-h1 {
-  text-align: center;
-  text-shadow: 0 0 15px #00ff66;
-  margin-top: 50px;
+header{text-align:center;padding:25px}
+h1{font-size:32px;text-shadow:0 0 20px #00ff66}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+button{
+ background:#061b10;color:#00ff66;border:1px solid #00ff66;
+ padding:12px;border-radius:5px;font-family:monospace;
 }
-.terminal {
-  border: 1px solid #00ff66;
-  padding: 20px;
-  max-width: 650px;
-  margin: 40px auto;
-  box-shadow: 0 0 20px #003b1b;
-  min-height: 260px;
+button:active{background:#00ff66;color:black}
+.panel{
+ border:1px solid #00ff66;padding:18px;
+ margin:18px auto;max-width:700px;
+ box-shadow:0 0 12px #003b1b;
 }
-#output { line-height: 2; }
-.cursor {
-  display: inline-block;
-  animation: blink .7s infinite;
+input{
+ background:#000;color:#00ff66;border:1px solid #00ff66;
+ padding:12px;width:100%;font-family:monospace;
 }
-@keyframes blink {
-  50% { opacity: 0; }
-}
-footer {
-  text-align: center;
-  opacity: .6;
-  margin-top: 60px;
-}
+#output{white-space:pre-wrap;line-height:1.8;min-height:130px}
+a{color:#00ff66}
+.small{color:#009944}
 </style>
 </head>
 <body>
+<header>
 <h1>GHOST404</h1>
-<div class="terminal">
-  <div>root@ghost404:~# start_demo</div>
-  <div id="output"></div>
-  <span class="cursor">█</span>
-</div>
-<footer>GHOST404 CYBER LAB | SIMULATION ONLY</footer>
+<p>CYBER SECURITY LAB</p>
+<p class="small">EDUCATION • SIMULATION • SECURITY</p>
+</header>
+
+<nav>
+<button onclick="show('terminal')">TERMINAL</button>
+<button onclick="show('scanner')">NETWORK SCANNER</button>
+<button onclick="show('missions')">MISSIONS</button>
+<button onclick="show('about')">ABOUT</button>
+</nav>
+
+<section class="panel" id="terminal">
+<h2>01 / TERMINAL</h2>
+<div id="output">GHOST404 TERMINAL READY
+Type help to see commands.</div>
+<input id="cmd" placeholder="Enter command..." autocomplete="off">
+<button onclick="run()">EXECUTE</button>
+</section>
+
+<section class="panel" id="scanner" hidden>
+<h2>02 / NETWORK SCANNER</h2>
+<p>This is a local demonstration only.</p>
+<button onclick="scan()">START DEMO SCAN</button>
+<div id="scanout"></div>
+</section>
+
+<section class="panel" id="missions" hidden>
+<h2>03 / MISSIONS</h2>
+<p>Mission 1: Learn basic terminal commands.</p>
+<p>Mission 2: Understand network security.</p>
+<p>Mission 3: Identify a suspicious message.</p>
+<button onclick="mission()">START MISSION</button>
+<div id="missionout"></div>
+</section>
+
+<section class="panel" id="about" hidden>
+<h2>04 / ABOUT</h2>
+<p>Welcome to Ghost404 Cyber Lab.</p>
+<p>A learning environment for cybersecurity.</p>
+<p>All scanning activities are simulated.</p>
+</section>
 
 <script>
-const lines = [
-  "Initializing cyber interface...",
-  "Loading visual effects...",
-  "Connecting to demo environment...",
-  "Scanning fictional network...",
-  "ACCESS GRANTED",
-  "Welcome to Ghost404 Hacker!"
-];
-
-let i = 0;
-function typeLine() {
-  if (i >= lines.length) return;
-  const output = document.getElementById("output");
-  output.innerHTML += lines[i] + "<br>";
-  i++;
-  setTimeout(typeLine, 1100);
+function show(id){
+ document.querySelectorAll('section').forEach(s=>s.hidden=true);
+ document.getElementById(id).hidden=false;
 }
-setTimeout(typeLine, 700);
+function run(){
+ let input=document.getElementById('cmd');
+ let c=input.value.trim().toLowerCase();
+ let o=document.getElementById('output');
+ let responses={
+ help:'Available: help, about, status, clear, whoami, date',
+ about:'Ghost404 Cyber Lab - Educational simulator.',
+ status:'SYSTEM: ONLINE\\nMODE: SIMULATION',
+ whoami:'USER: Ghost404',
+ date:new Date().toLocaleString()
+ };
+ if(c==='clear')o.textContent='';
+ else o.textContent+='\\n> '+c+'\\n'+(responses[c]||'Unknown command. Type help.');
+ input.value='';
+}
+document.getElementById('cmd').addEventListener('keydown',e=>{
+ if(e.key==='Enter')run();
+});
+function scan(){
+ let out=document.getElementById('scanout');
+ out.textContent='Starting simulation...\\n';
+ let steps=['Preparing demo environment...','Checking sample network...','Reviewing simulated ports...','No real devices accessed.','DEMO COMPLETE'];
+ steps.forEach((s,i)=>setTimeout(()=>out.textContent+=s+'\\n',i*800));
+}
+function mission(){
+ document.getElementById('missionout').textContent=
+ 'MISSION 01\\nFind the command that displays available terminal commands.\\nHint: type help in the terminal.';
+}
 </script>
 </body>
 </html>
-
-
