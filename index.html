@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghost404 Hacker</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #020604;
+  color: #00ff66;
+  font-family: monospace;
+  min-height: 100vh;
+  padding: 25px;
+}
+h1 {
+  text-align: center;
+  text-shadow: 0 0 15px #00ff66;
+  margin-top: 50px;
+}
+.terminal {
+  border: 1px solid #00ff66;
+  padding: 20px;
+  max-width: 650px;
+  margin: 40px auto;
+  box-shadow: 0 0 20px #003b1b;
+  min-height: 260px;
+}
+#output { line-height: 2; }
+.cursor {
+  display: inline-block;
+  animation: blink .7s infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+footer {
+  text-align: center;
+  opacity: .6;
+  margin-top: 60px;
+}
+</style>
+</head>
+<body>
+<h1>GHOST404</h1>
+<div class="terminal">
+  <div>root@ghost404:~# start_demo</div>
+  <div id="output"></div>
+  <span class="cursor">█</span>
+</div>
+<footer>GHOST404 CYBER LAB | SIMULATION ONLY</footer>
+
+<script>
+const lines = [
+  "Initializing cyber interface...",
+  "Loading visual effects...",
+  "Connecting to demo environment...",
+  "Scanning fictional network...",
+  "ACCESS GRANTED",
+  "Welcome to Ghost404 Hacker!"
+];
+
+let i = 0;
+function typeLine() {
+  if (i >= lines.length) return;
+  const output = document.getElementById("output");
+  output.innerHTML += lines[i] + "<br>";
+  i++;
+  setTimeout(typeLine, 1100);
+}
+setTimeout(typeLine, 700);
+</script>
+</body>
+</html>
+
+
