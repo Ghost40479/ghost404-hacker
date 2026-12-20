@@ -111,5 +111,19 @@ function mission(){
  'MISSION 01\\nFind the command that displays available terminal commands.\\nHint: type help in the terminal.';
 }
 </script>
+<script>
+const start=document.createElement('button');
+start.textContent='INITIATE FINAL SEQUENCE';
+start.style='display:block;margin:25px auto;background:#001b08;color:#00ff66;border:2px solid #00ff66;padding:18px;font-size:17px;font-weight:bold;width:100%;cursor:pointer';
+document.body.appendChild(start);
+
+start.onclick=()=>{
+start.remove();
+const screen=document.createElement('div');
+screen.style='position:fixed;inset:0;background:#000;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#00ff66;font-family:monospace;text-align:center;padding:20px';
+screen.innerHTML='<h1 style="font-size:clamp(28px,8vw,55px);text-shadow:0 0 20px #00ff66">YOU HAVE BEEN HACKED!</h1><p style="font-size:18px">SYSTEM OVERRIDE COMPLETE</p><p id="countdown">ACCESS TERMINATED</p>';
+document.body.appendChild(screen);
+};
+</script>
 </body>
 </html>
